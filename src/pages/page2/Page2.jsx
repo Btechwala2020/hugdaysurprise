@@ -1,47 +1,68 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./page2.css";
 
-export default function Page2({ playMusic }) {
-  const [show, setShow] = useState(false);
+const messages = [
+  "You are my safe place,💕",
+  "My smile on hard days,✨",
+  "My forever support,💫",
+  "My lovely sister 💖",
+];
+
+export default function LoveReveal() {
+  const [revealed, setRevealed] = useState([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setShow(true);
+  const revealNext = () => {
+    if (revealed.length < messages.length) {
+      setRevealed([...revealed, messages[revealed.length]]);
+    }
+  };
 
-    // 💖 Floating hearts
+  useEffect(() => {
     const interval = setInterval(() => {
       const heart = document.createElement("div");
       heart.className = "floating-heart";
-      heart.innerText = Math.random() > 0.5 ? "💖" : "💗";
+      heart.innerText = Math.random() > 0.5 ? "💗" : "💗";
       heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 16 + Math.random() * 24 + "px";
       heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+
       document.body.appendChild(heart);
 
-      setTimeout(() => heart.remove(), 8000);
-    }, 600);
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }, 400);
 
     return () => clearInterval(interval);
   }, []);
 
-  const startMagic = () => {
-    playMusic();          // 🎵 start music
-    navigate("/page3");   // ➡ next page
-  };
-
   return (
-    <div className={`page ${show ? "show" : ""}`}>
-      <div className="card2">
-      <img src={"/hulkenberg.gif"} alt="cute" className="hero-img" />
+    <div className="love-wrapper">
+      <div className="heart-glow">💗</div>
 
+      <h1 className="title">Just for you</h1>
+      <p className="subtitle">Tap each one to reveal</p>
 
-        <h1>Ready for something special? 💖</h1>
-        <p>Tap the button and feel the magic ✨</p>
-
-        <button className="love-btn" onClick={startMagic}>
-          Continue 💕
-        </button>
+      <div className="list">
+        {messages.map((text, i) => (
+          <div
+            key={i}
+            className={`item ${revealed.includes(text) ? "show" : ""}`}
+            onClick={revealNext}
+          >
+            {revealed.includes(text) ? text : "💖💝💖"}
+          </div>
+        ))}
       </div>
+
+      <button
+        className="more-btn"
+        onClick={() => navigate("/page3")}
+      >
+        See more →
+      </button>
     </div>
   );
 }

@@ -1,132 +1,84 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { TextPlugin } from "gsap/TextPlugin";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
 import "./page3.css";
 
-gsap.registerPlugin(TextPlugin);
-
-export default function Page3() {
+export default function Memories() {
+  const [activeMemory, setActiveMemory] = useState(null);
   const navigate = useNavigate();
 
-  /* ❌ EXISTING — SAME */
-  // const startMagic1 = () => {
-  //   playMusic1();          // 🎵 start music
-  //   navigate("/page4");   // ➡ next page
-  // };
-
-  const textRef = useRef(null);
-
-  /* ✅ ADD 1: MUSIC WITH TIME (NO REMOVE) */
-  useEffect(() => {
-    const musicTimer = setTimeout(() => {
-      if (typeof playMusic1 === "function") {
-        playMusic1(); // 🎵 App.jsx wala playMusic1
-      }
-    }, 800); // ⏱️ 0.8 sec delay
-
-    return () => clearTimeout(musicTimer);
-  }, []);
-
-  /* ❌ EXISTING — SAME */
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      navigate("/page5"); // 👈 yaha page4 ka route
-    }, 18050); // 18 seconds baad
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  /* ❌ EXISTING — SAME */
   useEffect(() => {
     const interval = setInterval(() => {
       const heart = document.createElement("div");
       heart.className = "floating-heart";
-      heart.innerText = Math.random() > 0.5 ? "💜" : "💗";
-
+      heart.innerText = Math.random() > 0.5 ? "💖" : "💗";
       heart.style.left = Math.random() * 100 + "vw";
       heart.style.fontSize = 16 + Math.random() * 24 + "px";
       heart.style.animationDuration = 4 + Math.random() * 4 + "s";
 
       document.body.appendChild(heart);
 
-      setTimeout(() => {
-        heart.remove();
-      }, 8000);
-    }, 400); // ❤️ speed
+      setTimeout(() => heart.remove(), 8000);
+    }, 400);
 
     return () => clearInterval(interval);
   }, []);
 
-  /* ❌ EXISTING — SAME (GSAP) */
-  useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-
-    const tl = gsap.timeline({ repeat: -1 });
-
-    tl
-      .set(el, { opacity: 0, y: 20, text: "" })
-      .to({}, { duration: 2.5 })
-      .to(el, {
-        opacity: 1,
-        y: 0,
-        text: "Dekhle yo mokka baar baar ni milega",
-        duration: 3.7,
-        ease: "none",
-      })
-      .to({}, { duration: 0.5 })
-      .to(el, { opacity: 0, duration: 0 })
-
-      .set(el, { opacity: 0, y: 20, text: "" })
-      .to(el, {
-        opacity: 1,
-        y: 0,
-        text: "Dekhle ha mere jaisa yaar ni milega",
-        duration: 3.7,
-        ease: "none",
-      })
-      .to(el, { opacity: 0, duration: 0 })
-
-      .set(el, { opacity: 0, y: 20, text: "" })
-      .to(el, {
-        opacity: 1,
-        y: 0,
-        text: "Dekhle ha milya bhi toh pyaar ni milega",
-        duration: 3.7,
-        ease: "none",
-      })
-      .to(el, { opacity: 0, duration: 0 })
-
-      .set(el, { opacity: 0, y: 20, text: "" })
-      .to(el, {
-        opacity: 1,
-        y: 0,
-        text: "Dekhle koye aisa dildaar ni milega Dekhla",
-        duration: 4,
-        ease: "none",
-      })
-      .to(el, { opacity: 0, duration: 0 });
-
-    return () => tl.kill();
-  }, []);
+  const memories = [
+    {
+      title: "🧸 Childhood Memories",
+      text: "याद है दीवाली वाला सीन, जब हम पटाखे का मसाला निकालकर जला रहे थे और अचानक वो फट गया था… और तूने मेरा बाल जला दिया था बावली 😭🔥",
+    },
+    {
+      title: "🎓 School & College",
+      text: "याद है वो दिन जब तीनों एक ही बाइक पर बैठकर जाते थे, और वापसी में रेस लगाते थे कि सबसे पहले घर कौन पहुँचेगा 😄",
+    },
+    {
+      title: "😂 Funny Moments",
+      text: "याद है जब गुस्से में मैंने कहा था कि अब खाना नहीं खाऊँगा, लेकिन रात को भूख ऐसी लगी कि चुपचाप रसोई में गया। जैसे ही फ्रिज खोला, दूध का डिब्बा नीचे गिर गया और पूरी घरवाली नींद से उठ गई 😂",
+    },
+    {
+      title: "💖 Always Together",
+      text: "चाहे मैंने कितनी भी गलतियाँ की हों, चाहे कितनी भी बार परेशान किया हो… तुमने हर बार मेरा साथ दिया।",
+    },
+  ];
 
   return (
-    <div className="page">
-      <div className="mobile-box">
-        <div className="card-title">
-          Only For You 💘
-        </div>
+    <div className="memory-page">
+      <h2 className="memory-title">Some Beautiful Memories</h2>
 
-        <img
-          src={"/babu.gif"}
-          alt="cute"
-          className="hero-img"
-        />
-
-        <h1 ref={textRef} className="text"></h1>
+      <div className="memory-grid">
+        {memories.map((item, index) => (
+          <div
+            key={index}
+            className="memory-card"
+            onClick={() => setActiveMemory(item)}
+          >
+            <span className="emoji">{item.title.split(" ")[0]}</span>
+            <p>{item.title}</p>
+          </div>
+        ))}
       </div>
+
+      {activeMemory && (
+        <div className="popup-overlay" onClick={() => setActiveMemory(null)}>
+          <div
+            className="popup-box"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3>{activeMemory.title}</h3>
+            <p>{activeMemory.text}</p>
+            <button onClick={() => setActiveMemory(null)}>Close</button>
+          </div>
+        </div>
+      )}
+
+      {/* ✅ NAVIGATE INSTEAD OF window.location */}
+      <button
+        className="bottom-btne"
+        onClick={() => navigate("/page4")}
+      >
+        Open My Heart 💖
+      </button>
     </div>
   );
 }
