@@ -7,6 +7,8 @@ import Page3 from "./pages/page3/Page3";
 import Page4 from "./pages/page4/Page4";
 import Loader from "./pages/loader/Loader";
 import Page5 from "./pages/page5/Page5";
+import Page6 from "./pages/page6/Page6";
+// import Page7 from "./pages/page7/page7";
 
 export default function App() {
   const audioRef = useRef(null);
@@ -16,7 +18,7 @@ export default function App() {
       {/* 🔥 GLOBAL AUDIO – NEVER UNMOUNTS */}
       <audio
         ref={audioRef}
-        src="/music3.mp3"
+        src="/music.mp3"
         loop
         preload="auto"
       />
@@ -29,6 +31,8 @@ export default function App() {
           <Route path="/page2" element={<Page2 audioRef={audioRef} />} />
           <Route path="/page3" element={<Page3 audioRef={audioRef} />} />
           <Route path="/page4" element={<Page4 audioRef={audioRef} />} />
+          <Route path="/page6" element={<Page6 audioRef={audioRef} />} />
+           {/* <Route path="/page7" element={<Page7 audioRef={audioRef} />} /> */}
         </Routes>
       </BrowserRouter>
     </>

@@ -22,7 +22,7 @@ export default function Page5({ audioRef }) {
           className="hero-imgee"
         />
 
-        <h1 className="h1-page1">Hey Beautiful</h1>
+        <h1 className="h1-page1">Hey My Cutiepie</h1>
 
         <p className="percent">
           Do you even know how cute you are?

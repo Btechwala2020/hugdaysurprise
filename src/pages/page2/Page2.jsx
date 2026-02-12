@@ -3,10 +3,11 @@ import { useNavigate } from "react-router-dom";
 import "./page2.css";
 
 const messages = [
-  "You are my safe place,💕",
-  "My smile on hard days,✨",
-  "My forever support,💫",
-  "My lovely sister 💖",
+ "You are my comfort hug 💕",
+"My sunshine on dark days ✨",
+"My partner in everything 💫",
+"My forever love 💖"
+
 ];
 
 export default function LoveReveal() {

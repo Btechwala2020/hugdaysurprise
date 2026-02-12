@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  /* background: radial-gradient(circle at top, #ffb6da, #ff7eb3); */
+  overflow: hidden;
+}
+
+.game-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: 0.4s ease;
+}
+
+/* Glow when near winning */
+.near-win {
+  box-shadow: inset 0 0 120px rgba(255, 0, 128, 0.4);
+}
+
+/* Card */
+.game-card {
+  width: 92%;
+  max-width: 340px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(25px);
+  color: white;
+  box-shadow: 0 25px 60px rgba(255, 105, 180, 0.7);
+  z-index: 2;
+}
+
+ h2 {
+  font-family: "Pacifico", cursive;
+  color: #ff2f92;
+  text-transform: capitalize;
+
+}
+
+/* Progress */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4fa3, #ff8fd8);
+  transition: width 0.3s ease;
+}
+
+/* Hard mode text */
+.hard-mode {
+  color: yellow;
+  font-size: 14px;
+}
+
+/* Falling */
+.falling-image {
+  position: absolute;
+  top: -70px;
+  width: 55px;
+  cursor: pointer;
+  animation: fall linear forwards;
+  filter: drop-shadow(0 10px 20px rgba(255, 0, 128, 0.6));
+  transition: transform 0.15s ease;
+}
+
+.falling-image:active {
+  transform: scale(1.3);
+}
+
+/* Animation */
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
